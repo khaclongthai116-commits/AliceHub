@@ -30,29 +30,20 @@ struct OnboardingView: View {
                 .frame(maxWidth: .infinity)
 
             GeometryReader { proxy in
-                ScrollViewReader { scrollProxy in
-                    ScrollView {
-                        VStack(spacing: 0) {
-                            Color.clear
-                                .frame(height: 0)
-                                .id("onboardingTop")
-
-                            ZStack {
-                                pageContent
-                                    .id(flow.step)
-                                    .transition(pageTransition)
-                            }
+                ScrollView {
+                    VStack(spacing: 0) {
+                        ZStack {
+                            pageContent
                         }
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 20)
-                        .frame(maxWidth: 620)
-                        .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: .center)
                     }
-                    .onChange(of: flow.step) { newStep in
-                        scrollProxy.scrollTo("onboardingTop", anchor: .top)
-                        if newStep == .welcome {
-                            restartWelcomeAnimation()
-                        }
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 20)
+                    .frame(maxWidth: 620)
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: .center)
+                }
+                .onChange(of: flow.step) { newStep in
+                    if newStep == .welcome {
+                        restartWelcomeAnimation()
                     }
                 }
             }
